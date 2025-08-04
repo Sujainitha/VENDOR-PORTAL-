@@ -1,0 +1,241 @@
+<div class="financials-container">
+  <div class="financials-header">
+    <h2>Financial Management</h2>
+    <p>Track your invoices, payments, and financial transactions</p>
+  </div>
+  
+  <div class="tiles-grid">
+    <div class="tile invoice-tile" (click)="navigateToPage('invoice')">
+      <div class="tile-icon">
+        <i class="fas fa-file-invoice-dollar"></i>
+      </div>
+      <div class="tile-content">
+        <h3>Invoice</h3>
+        <p>Manage your invoices</p>
+        <div class="tile-stats">
+          <span class="count" [class.loading]="loading">
+            <i *ngIf="loading" class="fas fa-spinner fa-spin"></i>
+            <span *ngIf="!loading">{{ invoiceCount }}</span>
+          </span>
+          <span class="label">Total Invoices</span>
+        </div>
+      </div>
+      <div class="tile-arrow">
+        <i class="fas fa-chevron-right"></i>
+      </div>
+    </div>
+    
+    <div class="tile payments-tile" (click)="navigateToPage('payments')">
+      <div class="tile-icon">
+        <i class="fas fa-credit-card"></i>
+      </div>
+      <div class="tile-content">
+        <h3>Payments & Aging</h3>
+        <p>Payment status and aging reports</p>
+        <div class="tile-stats">
+          <span class="count" [class.loading]="loading">
+            <i *ngIf="loading" class="fas fa-spinner fa-spin"></i>
+            <span *ngIf="!loading">{{ paymentsCount }}</span>
+          </span>
+          <span class="label">Total Payments</span>
+        </div>
+      </div>
+      <div class="tile-arrow">
+        <i class="fas fa-chevron-right"></i>
+      </div>
+    </div>
+    
+    <div class="tile memo-tile" (click)="navigateToPage('memo')">
+      <div class="tile-icon">
+        <i class="fas fa-receipt"></i>
+      </div>
+      <div class="tile-content">
+        <h3>Credit/Debit Memos</h3>
+        <p>Credit and debit adjustments</p>
+        <div class="tile-stats">
+          <span class="count" [class.loading]="loading">
+            <i *ngIf="loading" class="fas fa-spinner fa-spin"></i>
+            <span *ngIf="!loading">{{ memoCount }}</span>
+          </span>
+          <span class="label">Total Memos</span>
+        </div>
+      </div>
+      <div class="tile-arrow">
+        <i class="fas fa-chevron-right"></i>
+      </div>
+    </div>
+  </div>
+  
+  <div class="financial-summary">
+    <div class="summary-cards">
+      <div class="summary-card">
+        <div class="card-header">
+          <h3><i class="fas fa-chart-pie"></i> Financial Overview</h3>
+        </div>
+        <div class="summary-stats">
+          <div class="stat-row">
+            <span class="stat-label">Total Revenue (YTD)</span>
+            <span class="stat-value positive" [class.loading]="loading">
+              <i *ngIf="loading" class="fas fa-spinner fa-spin"></i>
+              <span *ngIf="!loading">₹{{ totalRevenue | number:'1.2-2' }}</span>
+            </span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Outstanding Receivables</span>
+            <span class="stat-value warning" [class.loading]="loading">
+              <i *ngIf="loading" class="fas fa-spinner fa-spin"></i>
+              <span *ngIf="!loading">₹{{ outstandingReceivables | number:'1.2-2' }}</span>
+            </span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Overdue Amount</span>
+            <span class="stat-value negative" [class.loading]="loading">
+              <i *ngIf="loading" class="fas fa-spinner fa-spin"></i>
+              <span *ngIf="!loading">₹{{ overdueAmount | number:'1.2-2' }}</span>
+            </span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Average Payment Days</span>
+            <span class="stat-value neutral" [class.loading]="loading">
+              <i *ngIf="loading" class="fas fa-spinner fa-spin"></i>
+              <span *ngIf="!loading">{{ averagePaymentDays }} days</span>
+            </span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="summary-card">
+        <div class="card-header">
+          <h3><i class="fas fa-calendar-alt"></i> Recent Activity</h3>
+        </div>
+        <div class="activity-list">
+          <!-- Loading State -->
+          <div *ngIf="loading" class="activity-item">
+            <div class="activity-icon">
+              <i class="fas fa-spinner fa-spin"></i>
+            </div>
+            <div class="activity-content">
+              <span class="activity-title">Loading activities...</span>
+              <span class="activity-desc">Please wait</span>
+              <span class="activity-time">Now</span>
+            </div>
+          </div>
+          
+          <!-- Real Activities -->
+          <ng-container *ngIf="!loading && recentActivities.length > 0">
+            <div class="activity-item" *ngFor="let activity of recentActivities">
+              <div class="activity-icon">
+                <i [class]="activity.icon"></i>
+              </div>
+              <div class="activity-content">
+                <span class="activity-title">{{ activity.title }}</span>
+                <span class="activity-desc">{{ activity.description }}</span>
+                <span class="activity-time">{{ activity.time }}</span>
+              </div>
+            </div>
+          </ng-container>
+          
+          <!-- Empty State -->
+          <div *ngIf="!loading && recentActivities.length === 0" class="activity-item">
+            <div class="activity-icon">
+              <i class="fas fa-info-circle"></i>
+            </div>
+            <div class="activity-content">
+              <span class="activity-title">No Recent Activity</span>
+              <span class="activity-desc">No recent financial activities found</span>
+              <span class="activity-time">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>{{ getModalTitle() }}</h3>
+      <button class="close-btn" (click)="closeModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-info" [ngSwitch]="selectedTile">
+        <div *ngSwitchCase="'invoice'">
+          <div class="info-section">
+            <h4><i class="fas fa-file-invoice-dollar"></i> Recent Invoices</h4>
+            <div class="item-list">
+              <div class="list-item">
+                <span class="item-id">INV-2024-156</span>
+                <span class="item-desc">Manufacturing Services - $45,000</span>
+                <span class="item-status paid">Paid</span>
+              </div>
+              <div class="list-item">
+                <span class="item-id">INV-2024-157</span>
+                <span class="item-desc">Component Supply - $12,500</span>
+                <span class="item-status pending">Pending</span>
+              </div>
+              <div class="list-item">
+                <span class="item-id">INV-2024-158</span>
+                <span class="item-desc">Equipment Maintenance - $8,200</span>
+                <span class="item-status sent">Sent</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div *ngSwitchCase="'payments'">
+          <div class="info-section">
+            <h4><i class="fas fa-credit-card"></i> Payment Status</h4>
+            <div class="item-list">
+              <div class="list-item">
+                <span class="item-id">PAY-2024-301</span>
+                <span class="item-desc">Payment for INV-2024-156 - $45,000</span>
+                <span class="item-status received">Received</span>
+              </div>
+              <div class="list-item">
+                <span class="item-id">PAY-2024-302</span>
+                <span class="item-desc">Payment for INV-2024-155 - $22,000</span>
+                <span class="item-status processing">Processing</span>
+              </div>
+              <div class="list-item">
+                <span class="item-id">PAY-2024-303</span>
+                <span class="item-desc">Payment for INV-2024-145 - $8,200</span>
+                <span class="item-status overdue">Overdue</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div *ngSwitchCase="'memos'">
+          <div class="info-section">
+            <h4><i class="fas fa-receipt"></i> Credit/Debit Memos</h4>
+            <div class="item-list">
+              <div class="list-item">
+                <span class="item-id">CM-2024-401</span>
+                <span class="item-desc">Credit Memo - Quality Adjustment - $2,500</span>
+                <span class="item-status credit">Credit</span>
+              </div>
+              <div class="list-item">
+                <span class="item-id">DM-2024-402</span>
+                <span class="item-desc">Debit Memo - Additional Services - $1,200</span>
+                <span class="item-status debit">Debit</span>
+              </div>
+              <div class="list-item">
+                <span class="item-id">CM-2024-403</span>
+                <span class="item-desc">Credit Memo - Return Processing - $800</span>
+                <span class="item-status credit">Credit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary">View All</button>
+      <button class="btn btn-secondary" (click)="closeModal()">Close</button>
+    </div>
+  </div>
+</div>

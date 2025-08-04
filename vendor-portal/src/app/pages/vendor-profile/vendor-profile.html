@@ -1,0 +1,87 @@
+<div class="vendor-profile-container">
+  <div class="profile-card">
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-container">
+      <div class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Loading vendor profile...</p>
+      </div>
+    </div>
+
+    <!-- Profile Header -->
+    <div *ngIf="!loading" class="profile-header">
+      <div class="profile-avatar">
+        <i class="fas fa-user"></i>
+      </div>
+      <div class="profile-info">
+        <h2>{{vendorName}}</h2>
+        <p class="vendor-id">Vendor ID: {{vendorId}}</p>
+        <div class="status-badge active">
+          <i class="fas fa-check-circle"></i>
+          Active Vendor
+        </div>
+      </div>
+    </div>
+    
+    <div class="profile-content">
+      <div class="info-grid">
+        <div class="info-section">
+          <h3><i class="fas fa-info-circle"></i> Company Information</h3>
+          <div class="info-item">
+            <label>Vendor Name:</label>
+            <span>{{vendorName}}</span>
+          </div>
+          <div class="info-item">
+            <label>Vendor ID Number:</label>
+            <span>{{vendorId}}</span>
+          </div>
+        </div>
+        
+        <div class="info-section">
+          <h3><i class="fas fa-map-marker-alt"></i> Contact Information</h3>
+          <div class="info-item">
+            <label>Street:</label>
+            <span>{{street || 'Not provided'}}</span>
+          </div>
+          <div class="info-item">
+            <label>City:</label>
+            <span>{{city || 'Not provided'}}</span>
+          </div>
+          <div class="info-item">
+            <label>Postal Code:</label>
+            <span>{{postalCode || 'Not provided'}}</span>
+          </div>
+          <div class="info-item">
+            <label>Region:</label>
+            <span>{{region || 'Not provided'}}</span>
+          </div>
+          <div class="info-item">
+            <label>Country:</label>
+            <span>{{countryKey || 'Not provided'}}</span>
+          </div>
+        </div>
+        
+        <div class="info-section">
+          <h3><i class="fas fa-chart-bar"></i> Account Summary</h3>
+          <div class="info-item">
+            <label>Registration Date:</label>
+            <span>{{registrationDate}}</span>
+          </div>
+          <div class="info-item">
+            <label>Last Activity:</label>
+            <span>{{lastActivityDate}}</span>
+          </div>
+          <div class="info-item">
+            <label>Account Group:</label>
+            <span>{{accountGroup || 'KRED'}}</span>
+          </div>
+          <div class="info-item">
+            <label>Account Status:</label>
+            <span class="status-active">Active</span>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>

@@ -1,0 +1,106 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h2><img src="https://cdn-icons-png.flaticon.com/512/6821/6821002.png" alt="Dashboard" style="width: 60px; height: 60px; margin-right: 15px; vertical-align: middle;">Dashboard Overview</h2>
+    <p>Monitor your business activities and key metrics</p>
+  </div>
+  
+  <div class="tiles-grid">
+    <div class="tile rfq-tile" (click)="navigateToPage('rfq')">
+      <div class="tile-icon">
+        <i class="fas fa-file-alt"></i>
+      </div>
+      <div class="tile-content">
+        <h3>RFQ</h3>
+        <p>Request for Quotation</p>
+        <div class="tile-stats">
+          <span class="count" [class.loading]="loading">
+            <i *ngIf="loading" class="fas fa-spinner fa-spin"></i>
+            <span *ngIf="!loading">{{ rfqCount }}</span>
+          </span>
+          <span class="label">Active RFQs</span>
+        </div>
+      </div>
+      <div class="tile-arrow">
+        <i class="fas fa-chevron-right"></i>
+      </div>
+    </div>
+    
+    <div class="tile po-tile" (click)="navigateToPage('po')">
+      <div class="tile-icon">
+        <i class="fas fa-shopping-cart"></i>
+      </div>
+      <div class="tile-content">
+        <h3>PO</h3>
+        <p>Purchase Orders</p>
+        <div class="tile-stats">
+          <span class="count" [class.loading]="loading">
+            <i *ngIf="loading" class="fas fa-spinner fa-spin"></i>
+            <span *ngIf="!loading">{{ poCount }}</span>
+          </span>
+          <span class="label">Open Orders</span>
+        </div>
+      </div>
+      <div class="tile-arrow">
+        <i class="fas fa-chevron-right"></i>
+      </div>
+    </div>
+    
+    <div class="tile gr-tile" (click)="navigateToPage('gr')">
+      <div class="tile-icon">
+        <i class="fas fa-truck"></i>
+      </div>
+      <div class="tile-content">
+        <h3>GR</h3>
+        <p>Goods Receipt</p>
+        <div class="tile-stats">
+          <span class="count" [class.loading]="loading">
+            <i *ngIf="loading" class="fas fa-spinner fa-spin"></i>
+            <span *ngIf="!loading">{{ grCount }}</span>
+          </span>
+          <span class="label">Receipts</span>
+        </div>
+      </div>
+      <div class="tile-arrow">
+        <i class="fas fa-chevron-right"></i>
+      </div>
+    </div>
+  </div>
+  
+  <div class="dashboard-stats">
+    <div class="stats-card">
+      <div class="stats-header">
+        <h3><i class="fas fa-chart-line"></i> Performance Metrics</h3>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-value" [class.loading]="loading">
+            <i *ngIf="loading" class="fas fa-spinner fa-spin"></i>
+            <span *ngIf="!loading">{{ completionRate }}</span>
+          </div>
+          <div class="stat-label">Completion Rate</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" [class.loading]="loading">
+            <i *ngIf="loading" class="fas fa-spinner fa-spin"></i>
+            <span *ngIf="!loading">{{ totalEntries }}</span>
+          </div>
+          <div class="stat-label">Total Entries</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" [class.loading]="loading">
+            <i *ngIf="loading" class="fas fa-spinner fa-spin"></i>
+            <span *ngIf="!loading">{{ totalValue }}</span>
+          </div>
+          <div class="stat-label">Total Value</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" [class.loading]="loading">
+            <i *ngIf="loading" class="fas fa-spinner fa-spin"></i>
+            <span *ngIf="!loading">{{ completedEntries }}</span>
+          </div>
+          <div class="stat-label">Completed Items</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <img src="https://images.yourstory.com/cs/images/companies/KaarTechn-1633434771609.jpg?fm=auto&ar=1%3A1&mode=fill&fill=solid&fill-color=fff&format=auto&w=384&q=75" alt="KAAR Technologies Logo" class="logo-image">
+      <div class="logo-text">
+        <span class="company-name">KAAR TECHNOLOGIES</span>
+        <span class="portal-name">VENDOR PORTAL</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="user-info">
+    <div class="user-avatar">
+      <i class="fas fa-user"></i>
+    </div>
+    <div class="user-details" *ngIf="!loading">
+      <div class="vendor-id">Vendor ID: {{ vendorId }}</div>
+      <div class="vendor-name">Vendor Name: {{ vendorName }}</div>
+      <p>Vendor Account</p>
+    </div>
+    <div class="user-details" *ngIf="loading">
+      <div class="loading-text">Loading...</div>
+    </div>
+  </div>
+  
+  <nav class="sidebar-nav">
+    <ul>
+      <li>
+        <a routerLink="/main/vendor-profile" 
+           routerLinkActive="active"
+           class="nav-link">
+          <i class="fas fa-user-tie"></i>
+          <span>Vendor Profile</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/main/dashboard" 
+           routerLinkActive="active"
+           class="nav-link">
+          <i class="fas fa-tachometer-alt"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/main/financials" 
+           routerLinkActive="active"
+           class="nav-link">
+          <i class="fas fa-chart-line"></i>
+          <span>Financials</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+  
+  <div class="sidebar-footer">
+    <button class="logout-btn" (click)="logout()">
+      <i class="fas fa-sign-out-alt"></i>
+      <span>Logout</span>
+    </button>
+  </div>
+</div>

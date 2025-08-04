@@ -1,0 +1,54 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="logo">
+        <img src="https://images.yourstory.com/cs/images/companies/KaarTechn-1633434771609.jpg?fm=auto&ar=1%3A1&mode=fill&fill=solid&fill-color=fff&format=auto&w=384&q=75" alt="KAAR Technologies Logo" class="logo-image">
+        <h1>KAAR TECHNOLOGIES<br><span class="vendor-text">VENDOR PORTAL</span></h1>
+      </div>
+      <p class="subtitle">Welcome back! Please sign in to your account.</p>
+    </div>
+    
+    <form class="login-form" (ngSubmit)="onLogin()">
+      <div class="form-group">
+        <label for="username">
+          <i class="fas fa-user"></i>
+          Username
+        </label>
+        <input 
+          type="text" 
+          id="username" 
+          [(ngModel)]="username" 
+          name="username"
+          placeholder="Enter your username"
+          required>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">
+          <i class="fas fa-lock"></i>
+          Password
+        </label>
+        <input 
+          type="password" 
+          id="password" 
+          [(ngModel)]="password" 
+          name="password"
+          placeholder="Enter your password"
+          required>
+      </div>
+      
+      <div class="error-message" *ngIf="errorMessage">
+        <i class="fas fa-exclamation-triangle"></i>
+        {{ errorMessage }}
+      </div>
+      
+      <button type="submit" class="login-btn" [disabled]="!username || !password || isLoading">
+        <i class="fas fa-spinner fa-spin" *ngIf="isLoading"></i>
+        <i class="fas fa-sign-in-alt" *ngIf="!isLoading"></i>
+        <span *ngIf="isLoading">Signing In...</span>
+        <span *ngIf="!isLoading">Sign In</span>
+      </button>
+    </form>
+    
+  </div>
+</div>

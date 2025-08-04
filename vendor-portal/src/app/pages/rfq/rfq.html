@@ -1,0 +1,81 @@
+<div class="rfq-container">
+  <div class="page-header">
+    <h2><img src="https://cdn-icons-png.flaticon.com/512/6821/6821002.png" alt="Dashboard" style="width: 60px; height: 60px; margin-right: 15px; vertical-align: middle;">Dashboard Overview</h2>
+    <div class="header-actions">
+      <button class="btn btn-refresh" (click)="refreshData()" [disabled]="loading">
+        <i class="fas fa-sync-alt" [class.fa-spin]="loading"></i>
+        Refresh
+      </button>
+    </div>
+  </div>
+
+  <div class="rfq-content">
+    <!-- Content Header -->
+    <div class="content-header" style="background-color: #333; color: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; display: flex; align-items: center;">
+      <img src="https://cdn.vectorstock.com/i/500p/28/43/red-rfq-request-rubber-stamp-vector-40582843.jpg" alt="RFQ Stamp" style="width: 120px; height: auto; margin-right: 20px;">
+      <h2 style="margin: 0; font-size: 24px;">Request for Quotation (RFQ)</h2>
+    </div>
+    
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-container">
+      <div class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Loading RFQ data...</p>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !loading" class="error-container">
+      <div class="error-message">
+        <i class="fas fa-exclamation-triangle"></i>
+        <p>{{ error }}</p>
+        <button class="btn btn-primary" (click)="refreshData()">Try Again</button>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div *ngIf="!loading && !error" class="table-container">
+      <table class="rfq-table">
+        <thead>
+          <tr>
+            <th>RFQ Number</th>
+            <th>Vendor ID</th>
+            <th>Vendor Name</th>
+            <th>Material No</th>
+            <th>Material Description</th>
+            <th>Creation Date</th>
+            <th>Expected Delivery Date</th>
+            <th>Purchase Group</th>
+            <th>Unit of Measure</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let rfq of rfqData">
+            <td>{{ rfq.id }}</td>
+            <td>{{ rfq.vendorId }}</td>
+            <td>{{ rfq.vendorName }}</td>
+            <td>{{ rfq.materialNo }}</td>
+            <td>{{ rfq.description }}</td>
+            <td>{{ rfq.requestedDate | date:'short' }}</td>
+            <td>{{ rfq.dueDate | date:'short' }}</td>
+            <td>{{ rfq.purchaseGroup }}</td>
+            <td>{{ rfq.unitOfMeasure }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="'status-' + rfq.status.toLowerCase()">
+                {{ rfq.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <!-- Empty State -->
+      <div *ngIf="rfqData.length === 0" class="empty-state">
+        <i class="fas fa-file-alt"></i>
+        <h3>No RFQ Data Found</h3>
+        <p>There are no RFQ records available for this vendor.</p>
+      </div>
+    </div>
+  </div>
+</div>

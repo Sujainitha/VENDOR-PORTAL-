@@ -1,0 +1,78 @@
+<div class="po-container">
+  <div class="page-header">
+    <h2><img src="https://cdn-icons-png.flaticon.com/512/6821/6821002.png" alt="Dashboard" style="width: 60px; height: 60px; margin-right: 15px; vertical-align: middle;">Dashboard Overview</h2>
+    <div class="header-actions">
+      <button class="btn btn-refresh" (click)="refreshData()" [disabled]="loading">
+        <i class="fas fa-sync-alt" [class.fa-spin]="loading"></i>
+        Refresh
+      </button>
+    </div>
+  </div>
+
+  <div class="po-content">
+    <!-- Content Header -->
+    <div class="content-header" style="background-color: #333; color: white; padding: 20px; margin-bottom: 20px; border-radius: 8px;">
+      <h2 style="margin: 0; font-size: 24px;">Purchase Orders (PO)</h2>
+    </div>
+    
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-container">
+      <div class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Loading PO data...</p>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !loading" class="error-container">
+      <div class="error-message">
+        <i class="fas fa-exclamation-triangle"></i>
+        <p>{{ error }}</p>
+        <button class="btn btn-primary" (click)="refreshData()">Try Again</button>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div *ngIf="!loading && !error" class="table-container">
+      <table class="po-table">
+        <thead>
+          <tr>
+            <th>Purchase Order No</th>
+            <th>Vendor ID</th>
+            <th>Vendor Name</th>
+            <th>Material Code</th>
+            <th>Description</th>
+            <th>Delivery Date</th>
+            <th>Net Price</th>
+            <th>Currency</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let po of poData">
+            <td>{{ po.id }}</td>
+            <td>{{ po.vendorId }}</td>
+            <td>{{ po.vendorName }}</td>
+            <td>{{ po.materialCode }}</td>
+            <td>{{ po.description }}</td>
+            <td>{{ po.deliveryDate | date:'short' }}</td>
+            <td>{{ po.netPrice | currency:po.currency:'symbol':'1.2-2' }}</td>
+            <td>{{ po.currency }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="'status-' + po.status.toLowerCase().replace(' ', '-')">
+                {{ po.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <!-- Empty State -->
+      <div *ngIf="poData.length === 0" class="empty-state">
+        <i class="fas fa-shopping-cart"></i>
+        <h3>No Purchase Orders Found</h3>
+        <p>There are no purchase order records available for this vendor.</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,70 @@
+<div class="gr-container">
+  <div class="page-header">
+    <h2><img src="https://cdn-icons-png.flaticon.com/512/6821/6821002.png" alt="Dashboard" style="width: 60px; height: 60px; margin-right: 15px; vertical-align: middle;">Dashboard Overview</h2>
+    <div class="header-actions">
+      <button class="btn btn-refresh" (click)="refreshData()" [disabled]="loading">
+        <i class="fas fa-sync-alt" [class.fa-spin]="loading"></i>
+        Refresh
+      </button>
+    </div>
+  </div>
+
+  <div class="gr-content">
+    <!-- Content Header -->
+    <div class="content-header" style="background-color: #333; color: white; padding: 20px; margin-bottom: 20px; border-radius: 8px;">
+      <h2 style="margin: 0; font-size: 24px;">Goods Receipt (GR)</h2>
+    </div>
+    
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-container">
+      <div class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Loading GR data...</p>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !loading" class="error-container">
+      <div class="error-message">
+        <i class="fas fa-exclamation-triangle"></i>
+        <p>{{ error }}</p>
+        <button class="btn btn-primary" (click)="refreshData()">Try Again</button>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div *ngIf="!loading && !error" class="table-container">
+      <table class="gr-table">
+        <thead>
+          <tr>
+            <th>Material Doc No</th>
+            <th>Vendor ID</th>
+            <th>Vendor Name</th>
+            <th>Material Code</th>
+            <th>Posting Date</th>
+            <th>Plant</th>
+            <th>Unit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let gr of grData">
+            <td>{{ gr.id }}</td>
+            <td>{{ gr.vendorId }}</td>
+            <td>{{ gr.vendorName }}</td>
+            <td>{{ gr.materialCode }}</td>
+            <td>{{ gr.postingDate | date:'short' }}</td>
+            <td>{{ gr.plant }}</td>
+            <td>{{ gr.unit }}</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <!-- Empty State -->
+      <div *ngIf="grData.length === 0" class="empty-state">
+        <i class="fas fa-truck"></i>
+        <h3>No Goods Receipt Found</h3>
+        <p>There are no goods receipt records available for this vendor.</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+{
+  "name": "vendor-portal-backend",
+  "version": "1.0.0",
+  "description": "Backend server for vendor portal login",
+  "main": "backend-server.js",
+  "scripts": {
+    "start": "node backend-server.js",
+    "dev": "nodemon backend-server.js"
+  },
+  "dependencies": {
+    "axios": "^1.11.0",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "request": "^2.88.2",
+    "x2js": "^3.4.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "vendor",
+    "portal",
+    "backend",
+    "api"
+  ],
+  "author": "",
+  "license": "ISC"
+}

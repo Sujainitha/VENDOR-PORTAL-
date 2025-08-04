@@ -1,0 +1,79 @@
+<div class="memo-container">
+  <div class="page-header">
+    <h2>Financial Management</h2>
+    <p class="page-description">Manage credit and debit memos</p>
+    <div class="header-actions">
+      <button class="btn btn-refresh" (click)="refreshData()" [disabled]="loading">
+        <i class="fas fa-sync-alt" [class.fa-spin]="loading"></i>
+        Refresh
+      </button>
+    </div>
+  </div>
+
+  <div class="memo-content">
+    <!-- Content Header -->
+    <div class="content-header" style="background-color: #333; color: white; padding: 20px; margin-bottom: 20px; border-radius: 8px;">
+      <h2 style="margin: 0; font-size: 24px;">Credit/Debit Memo</h2>
+    </div>
+    
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-container">
+      <div class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Loading Credit/Debit Memo data...</p>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !loading" class="error-container">
+      <div class="error-message">
+        <i class="fas fa-exclamation-triangle"></i>
+        <p>{{ error }}</p>
+        <button class="btn btn-primary" (click)="refreshData()">Try Again</button>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div *ngIf="!loading && !error" class="table-container">
+      <table class="memo-table">
+        <thead>
+          <tr>
+            <th>Memo Number</th>
+            <th>Vendor Name</th>
+            <th>Document Number</th>
+            <th>Document Date</th>
+            <th>Amount</th>
+            <th>Currency</th>
+            <th>Company Code</th>
+            <th>ZEILE</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let memo of memoData">
+            <td>{{ memo.memoNumber }}</td>
+            <td>{{ memo.vendorName }}</td>
+            <td>{{ memo.documentNumber }}</td>
+            <td>{{ memo.documentDate | date:'short' }}</td>
+            <td>{{ memo.amount | currency:memo.currency:'symbol':'1.2-2' }}</td>
+            <td>{{ memo.currency }}</td>
+            <td>{{ memo.companyCode }}</td>
+            <td>{{ memo.zeile }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="'status-' + memo.status.toLowerCase()">
+                {{ memo.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <!-- Empty State -->
+      <div *ngIf="memoData.length === 0" class="empty-state">
+        <i class="fas fa-receipt"></i>
+        <h3>No Memo Records Found</h3>
+        <p>There are no credit/debit memo records available for this vendor.</p>
+      </div>
+    </div>
+  </div>
+</div>

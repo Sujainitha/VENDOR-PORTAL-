@@ -1,0 +1,83 @@
+<div class="payments-container">
+  <div class="page-header">
+    <h2>Financial Management</h2>
+    <p class="page-description">Track payments and aging analysis</p>
+    <div class="header-actions">
+      <button class="btn btn-refresh" (click)="refreshData()" [disabled]="loading">
+        <i class="fas fa-sync-alt" [class.fa-spin]="loading"></i>
+        Refresh
+      </button>
+    </div>
+  </div>
+
+  <div class="payments-content">
+    <!-- Content Header -->
+    <div class="content-header" style="background-color: #333; color: white; padding: 20px; margin-bottom: 20px; border-radius: 8px;">
+      <h2 style="margin: 0; font-size: 24px;">Payments & Aging</h2>
+    </div>
+    
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-container">
+      <div class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Loading Payments & Aging data...</p>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !loading" class="error-container">
+      <div class="error-message">
+        <i class="fas fa-exclamation-triangle"></i>
+        <p>{{ error }}</p>
+        <button class="btn btn-primary" (click)="refreshData()">Try Again</button>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div *ngIf="!loading && !error" class="table-container">
+      <table class="payments-table">
+        <thead>
+          <tr>
+            <th>Payment Number</th>
+            <th>Vendor Name</th>
+            <th>Document Number</th>
+            <th>Posting Date</th>
+            <th>Due Date</th>
+            <th>Amount</th>
+            <th>Currency</th>
+            <th>Payment Terms</th>
+            <th>Company Code</th>
+            <th>Payment Method</th>
+            <th>Aging Days</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let payment of paymentsData">
+            <td>{{ payment.paymentNumber }}</td>
+            <td>{{ payment.vendorName }}</td>
+            <td>{{ payment.documentNumber }}</td>
+            <td>{{ payment.postingDate | date:'short' }}</td>
+            <td>{{ payment.dueDate | date:'short' }}</td>
+            <td>{{ payment.amount | currency:payment.currency:'symbol':'1.2-2' }}</td>
+            <td>{{ payment.currency }}</td>
+            <td>{{ payment.paymentTerms }}</td>
+            <td>{{ payment.companyCode }}</td>
+            <td>{{ payment.paymentMethod }}</td>
+            <td>
+              <span class="aging-badge" [ngClass]="getAgingClass(payment.agingDays)">
+                {{ payment.agingDays }} days
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <!-- Empty State -->
+      <div *ngIf="paymentsData.length === 0" class="empty-state">
+        <i class="fas fa-credit-card"></i>
+        <h3>No Payment Records Found</h3>
+        <p>There are no payment and aging records available for this vendor.</p>
+      </div>
+    </div>
+  </div>
+</div>

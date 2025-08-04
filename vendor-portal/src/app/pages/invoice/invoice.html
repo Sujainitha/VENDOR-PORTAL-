@@ -1,0 +1,88 @@
+<div class="invoice-container">
+  <div class="page-header">
+    <h2>Financial Management</h2>
+    <p class="page-description">Track and manage all your invoices</p>
+    <div class="header-actions">
+      <button class="btn btn-refresh" (click)="refreshData()" [disabled]="loading">
+        <i class="fas fa-sync-alt" [class.fa-spin]="loading"></i>
+        Refresh
+      </button>
+    </div>
+  </div>
+
+  <div class="invoice-content">
+    <!-- Content Header -->
+    <div class="content-header" style="background-color: #333; color: white; padding: 20px; margin-bottom: 20px; border-radius: 8px;">
+      <h2 style="margin: 0; font-size: 24px;">Invoice Management</h2>
+    </div>
+    
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-container">
+      <div class="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Loading Invoice data...</p>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !loading" class="error-container">
+      <div class="error-message">
+        <i class="fas fa-exclamation-triangle"></i>
+        <p>{{ error }}</p>
+        <button class="btn btn-primary" (click)="refreshData()">Try Again</button>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div *ngIf="!loading && !error" class="table-container">
+      <table class="invoice-table">
+        <thead>
+          <tr>
+            <th>Invoice Number</th>
+            <th>Customer Name</th>
+            <th>Invoice Date</th>
+            <th>Due Date</th>
+            <th>Amount</th>
+            <th>Currency</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let invoice of invoiceData">
+            <td>{{ invoice.invoiceNumber }}</td>
+            <td>{{ invoice.customerName }}</td>
+            <td>{{ invoice.invoiceDate | date:'short' }}</td>
+            <td>{{ invoice.dueDate | date:'short' }}</td>
+            <td>{{ invoice.amount | currency:invoice.currency:'symbol':'1.2-2' }}</td>
+            <td>{{ invoice.currency }}</td>
+            <td class="action-buttons">
+              <button 
+                class="btn btn-preview" 
+                (click)="previewPDF(invoice)"
+                [disabled]="loadingPDF[invoice.invoiceNumber]"
+                title="Preview PDF">
+                <i class="fas" [ngClass]="loadingPDF[invoice.invoiceNumber] ? 'fa-spinner fa-spin' : 'fa-eye'"></i>
+                {{ loadingPDF[invoice.invoiceNumber] ? 'Loading...' : 'Preview' }}
+              </button>
+              <button 
+                class="btn btn-download" 
+                (click)="downloadPDF(invoice)"
+                [disabled]="loadingPDF[invoice.invoiceNumber]"
+                title="Download PDF">
+                <i class="fas" [ngClass]="loadingPDF[invoice.invoiceNumber] ? 'fa-spinner fa-spin' : 'fa-download'"></i>
+                {{ loadingPDF[invoice.invoiceNumber] ? 'Loading...' : 'Download' }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <!-- Empty State -->
+      <div *ngIf="invoiceData.length === 0" class="empty-state">
+        <i class="fas fa-file-invoice-dollar"></i>
+        <h3>No Invoices Found</h3>
+        <p>There are no invoice records available for this vendor.</p>
+      </div>
+    </div>
+  </div>
+</div>
